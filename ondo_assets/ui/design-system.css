@@ -373,8 +373,9 @@ h1,
 
 .p-home-collective__contents-block .member .image {
   width: 100% !important;
+  height: auto !important;
   max-width: none !important;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1 !important;
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 18px !important;
@@ -384,7 +385,7 @@ h1,
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center 20% !important;
+  object-position: center center !important;
   display: block !important;
 }
 
