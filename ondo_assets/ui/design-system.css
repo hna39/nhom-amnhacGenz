@@ -300,39 +300,131 @@ h1,
   transform: translateY(-2px);
 }
 
-/* ---------- 4. Unified Card Polish & Gold Hairline Framing ---------- */
+/* ---------- 4. Unified Card Polish, Equal Height Tickets & Header Scrim ---------- */
+.p-home-document {
+  position: relative;
+}
+
+/* Soft dark gradient veil behind header so white background lines never clutter the title */
+.p-home-document__background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 28, 19, 0.86) 0%,
+    rgba(6, 28, 19, 0.62) 34%,
+    rgba(6, 28, 19, 0.38) 70%,
+    rgba(6, 28, 19, 0.72) 100%
+  );
+}
+
+.p-home-document__head {
+  position: relative;
+  z-index: 2;
+  padding: 20px 24px 28px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(4, 24, 16, 0.65) 0%, rgba(4, 24, 16, 0) 75%);
+}
+
+.p-home-document__head .c-sub-title {
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
+}
+
 .p-home-document__contents .items {
-  gap: 24px !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 28px !important;
+}
+
+.p-home-document__contents .item {
+  display: flex !important;
+  height: 100% !important;
 }
 
 .p-home-document__contents .item-link {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
   padding: 24px !important;
-  border-radius: 16px;
-  background: rgba(2, 29, 19, 0.62);
-  border: 1px solid var(--gt-border-gold);
-  backdrop-filter: blur(10px);
+  border-radius: 16px !important;
+  background: rgba(17, 42, 31, 0.85) !important;
+  border: 1px solid rgba(251, 191, 36, 0.22) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
   gap: 20px !important;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  box-sizing: border-box !important;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
 }
 
 .p-home-document__contents .item-link:hover {
-  transform: translateY(-4px);
-  border-color: rgba(250, 204, 21, 0.65);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  transform: translateY(-6px) !important;
+  border-color: rgba(251, 191, 36, 0.6) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42) !important;
+}
+
+.p-home-document__contents .texts {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: none !important;
 }
 
 .p-home-document__contents .number {
-  color: var(--gt-gold-bright) !important;
-  margin-bottom: 6px;
+  color: #fcd34d !important;
+  margin-bottom: 8px !important;
 }
 
 .p-home-document__contents .title {
   color: var(--gt-ivory) !important;
-  margin-bottom: 8px;
+  min-height: 62px !important;
+  margin-bottom: 10px !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
 }
 
 .p-home-document__contents .text {
   color: var(--gt-muted-light) !important;
+  margin-bottom: 20px !important;
+}
+
+.gt-ticket-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gt-ticket-price {
+  font-family: var(--gt-font-sans) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #fcd34d !important;
+  letter-spacing: 0.01em;
+}
+
+.gt-ticket-cta {
+  font-family: var(--gt-font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.p-home-document__contents .item-link:hover .gt-ticket-cta {
+  color: #fcd34d !important;
+  transform: translateX(3px);
 }
 
 /* ---------- 4b. Editorial 2-Column Program Cards (#projects) ---------- */
