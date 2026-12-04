@@ -29,7 +29,7 @@
         <div class="mui-g mui-g--vig"></div>
       </div>
       <div class="mui-pre__eye" hidden></div>
-      <div class="mui-gslot" id="muiGSlot"><p class="mui-gsub">NHÀ HÁT LỚN HÀ NỘI · TỐI 25/11/2026 | 20:00<br>ĐÊM NHẠC DÂN GIAN ĐƯƠNG ĐẠI · SỐ LƯỢNG VÉ CÓ HẠN</p></div>
+      <div class="mui-gslot" id="muiGSlot"><p class="mui-gsub">Nhà Hát Lớn Hà Nội · Tối 25/11/2026 | 20:00<br>Đêm Nhạc Dân Gian Đương Đại — Số lượng vé có hạn</p></div>
       <div class="mui-load" id="muiLoad" aria-hidden="true">
         <div class="mui-load__line"></div>
         <div class="mui-load__num" id="muiLoadNum">${["b2","b1","s"].map(e=>`<span class="mui-load__d mui-load__d--${e}">${["h","t","o"].map(t=>`<span class="mui-col mui-col--${t}"><span class="mui-strip">${[0,1,2,3,4,5,6,7,8,9,0,1,2,3,4,5,6,7,8,9,0,1,2,3,4,5,6,7,8,9].map(i=>`<i>${i}</i>`).join("")}</span></span>`).join("")}</span>`).join("")}</div>

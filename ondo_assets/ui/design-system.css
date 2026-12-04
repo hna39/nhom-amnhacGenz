@@ -9,7 +9,7 @@
    ========================================================================== */
 
 :root {
-  --gt-font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --gt-font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --gt-font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --gt-emerald-950: #021d13;
   --gt-emerald-900: #003c26;
@@ -91,9 +91,10 @@ h1,
 
 /* Type Scale — Crisp, consistent hierarchy across desktop & mobile */
 .p-home-mv__title {
-  font-size: clamp(38px, 5.2vw, 68px) !important;
+  font-size: clamp(42px, 5.6vw, 74px) !important;
   font-weight: 700 !important;
-  line-height: 1.12 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
   color: var(--gt-ivory) !important;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
 }
@@ -330,6 +331,44 @@ h1,
 
 .p-home-document__head .c-sub-title {
   text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
+}
+
+.p-home-document__head .p-home-document__text {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: rgba(248, 246, 240, 0.88) !important;
+  max-width: 60ch;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Artist cards (#collective) equal-height polish */
+.p-home-collective__contents-block .block-small {
+  align-items: stretch !important;
+  gap: 28px !important;
+}
+
+.p-home-collective__contents-block .member {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(250, 248, 245, 0.85);
+  border: 1px solid rgba(27, 59, 43, 0.14);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.p-home-collective__contents-block .member:hover {
+  transform: translateY(-4px);
+  border-color: rgba(27, 59, 43, 0.35);
+  box-shadow: 0 16px 36px rgba(20, 48, 34, 0.1);
+}
+
+.p-home-collective__contents-block .member .image {
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .p-home-document__contents .items {
