@@ -10,7 +10,7 @@
   const TIERS = {
     vvip: {
       id: 'vvip',
-      name: 'VVIP · Sen Vàng',
+      name: 'VVIP - Sen Vàng',
       short: 'Sen Vàng',
       price: 2800000,
       color: '#d4af37',
@@ -20,7 +20,7 @@
     },
     vip: {
       id: 'vip',
-      name: 'VIP · Hạc Trắng',
+      name: 'VIP - Hạc Trắng',
       short: 'Hạc Trắng',
       price: 1800000,
       color: '#2ea87a',
@@ -30,7 +30,7 @@
     },
     std: {
       id: 'std',
-      name: 'Tiêu Chuẩn · Trăng Thanh',
+      name: 'Tiêu Chuẩn - Trăng Thanh',
       short: 'Trăng Thanh',
       price: 950000,
       color: '#68a4c4',
@@ -76,25 +76,25 @@
   }
 
   function formatVND(amount) {
-    return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '₫';
+    return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
   }
 
-  // Generate curved auditorium seats for each floor (800 x 600 SVG coordinate space)
+  // Generate curved auditorium seats for each floor (800 x 650 SVG coordinate space)
   function buildFloorSeats(floorId) {
     const seats = [];
 
     if (floorId === 1) {
-      // Parterre curved rows A..I
+      // Parterre curved rows A..I with wide open corridor aisle between D (VVIP) and E (VIP)
       const rows = [
-        { row: 'A', count: 14, y: 205, arc: 22, span: 410, tier: 'vvip', dist: '7m' },
-        { row: 'B', count: 16, y: 242, arc: 26, span: 455, tier: 'vvip', dist: '9m' },
-        { row: 'C', count: 16, y: 279, arc: 28, span: 470, tier: 'vvip', dist: '11m' },
-        { row: 'D', count: 18, y: 316, arc: 30, span: 505, tier: 'vvip', dist: '13m' },
-        { row: 'E', count: 18, y: 362, arc: 32, span: 520, tier: 'vip', dist: '16m' },
-        { row: 'F', count: 18, y: 399, arc: 34, span: 530, tier: 'vip', dist: '18m' },
-        { row: 'G', count: 18, y: 436, arc: 36, span: 540, tier: 'vip', dist: '20m' },
-        { row: 'H', count: 16, y: 473, arc: 36, span: 495, tier: 'vip', dist: '22m' },
-        { row: 'I', count: 14, y: 510, arc: 32, span: 440, tier: 'vip', dist: '24m' }
+        { row: 'A', count: 14, y: 214, arc: 18, span: 410, tier: 'vvip', dist: '7m' },
+        { row: 'B', count: 16, y: 248, arc: 20, span: 455, tier: 'vvip', dist: '9m' },
+        { row: 'C', count: 16, y: 282, arc: 22, span: 470, tier: 'vvip', dist: '11m' },
+        { row: 'D', count: 18, y: 316, arc: 24, span: 505, tier: 'vvip', dist: '13m' },
+        { row: 'E', count: 18, y: 414, arc: 24, span: 520, tier: 'vip', dist: '16m' },
+        { row: 'F', count: 18, y: 448, arc: 26, span: 530, tier: 'vip', dist: '18m' },
+        { row: 'G', count: 18, y: 482, arc: 26, span: 540, tier: 'vip', dist: '20m' },
+        { row: 'H', count: 16, y: 516, arc: 26, span: 495, tier: 'vip', dist: '22m' },
+        { row: 'I', count: 14, y: 550, arc: 24, span: 440, tier: 'vip', dist: '24m' }
       ];
 
       rows.forEach((cfg) => {
@@ -124,8 +124,8 @@
 
       // Side boxes Tầng 1 (Left & Right horseshoe boxes)
       const sideBoxes = [
-        { side: 'L', prefix: 'LT1', cx: 76, ys: [230, 265, 305, 340, 380, 415] },
-        { side: 'R', prefix: 'PT1', cx: 724, ys: [230, 265, 305, 340, 380, 415] }
+        { side: 'L', prefix: 'LT1', cx: 76, ys: [240, 278, 316, 418, 456, 494] },
+        { side: 'R', prefix: 'PT1', cx: 724, ys: [240, 278, 316, 418, 456, 494] }
       ];
       sideBoxes.forEach((b) => {
         b.ys.forEach((y, idx) => {
@@ -302,25 +302,25 @@
       </defs>
 
       <!-- Auditorium ambient light -->
-      <ellipse cx="400" cy="280" rx="375" ry="270" fill="url(#amSpotlight)" />
+      <ellipse cx="400" cy="310" rx="375" ry="295" fill="url(#amSpotlight)" />
 
       <!-- Horseshoe outer architectural wall -->
-      <path d="M 48 150 L 48 310 C 48 505, 195 572, 400 572 C 605 572, 752 505, 752 310 L 752 150"
+      <path d="M 48 150 L 48 355 C 48 565, 195 628, 400 628 C 605 628, 752 565, 752 355 L 752 150"
             fill="rgba(4, 38, 25, 0.55)" stroke="rgba(212, 175, 55, 0.28)" stroke-width="2" />
 
       <!-- Stage Proscenium -->
-      <path d="M 165 38 L 635 38 L 615 112 Q 400 156 185 112 Z"
+      <path d="M 165 34 L 635 34 L 615 108 Q 400 152 185 108 Z"
             fill="url(#amStageGrad)" stroke="#d4af37" stroke-width="1.6" />
-      <text x="400" y="76" text-anchor="middle" fill="#f3e5de" font-family="'Playfair Display', Georgia, serif"
-            font-size="18" font-weight="600" letter-spacing="3">SÂN KHẤU NHÀ HÁT LỚN</text>
-      <text x="400" y="99" text-anchor="middle" fill="#d4af37" font-size="10.5" letter-spacing="2">
+      <text x="400" y="72" text-anchor="middle" fill="#f3e5de" font-family="'Playfair Display', 'Cormorant Garamond', Georgia, serif"
+            font-size="19" font-weight="700" letter-spacing="2.8">SÂN KHẤU NHÀ HÁT LỚN</text>
+      <text x="400" y="96" text-anchor="middle" fill="#d4af37" font-family="'Be Vietnam Pro', sans-serif" font-size="10.5" font-weight="500" letter-spacing="1.6">
         VISUAL MAPPING 3D · CÁNH HẠC &amp; ĐẦM SEN ÁNH SÁNG
       </text>
 
       <!-- Orchestra Pit -->
-      <path d="M 245 128 Q 400 166 555 128 L 540 156 Q 400 188 260 156 Z"
+      <path d="M 245 124 Q 400 162 555 124 L 540 152 Q 400 184 260 152 Z"
             fill="rgba(243, 229, 222, 0.05)" stroke="rgba(243, 229, 222, 0.22)" stroke-dasharray="4 4" stroke-width="1" />
-      <text x="400" y="156" text-anchor="middle" fill="#9eb9ac" font-size="9.5" letter-spacing="1.6">
+      <text x="400" y="152" text-anchor="middle" fill="#9eb9ac" font-family="'Be Vietnam Pro', sans-serif" font-size="9.5" font-weight="500" letter-spacing="1.4">
         HỐ NHẠC GIAO HƯỞNG &amp; NHẠC CỤ DÂN TỘC
       </text>
     `;
@@ -328,33 +328,36 @@
     if (isF1) {
       archMarkup += `
         <!-- Center aisle -->
-        <line x1="400" y1="192" x2="400" y2="546" stroke="rgba(243, 229, 222, 0.09)" stroke-dasharray="5 5" />
-        <!-- Zone labels -->
-        <text x="400" y="192" text-anchor="middle" fill="#d4af37" font-size="10" font-weight="700" letter-spacing="1.8">KHU VVIP · SEN VÀNG (HÀNG A – D)</text>
-        <text x="400" y="352" text-anchor="middle" fill="#2ea87a" font-size="10" font-weight="700" letter-spacing="1.8">KHU VIP · HẠC TRẮNG (HÀNG E – I)</text>
+        <line x1="400" y1="202" x2="400" y2="352" stroke="rgba(243, 229, 222, 0.09)" stroke-dasharray="5 5" />
+        <line x1="400" y1="402" x2="400" y2="594" stroke="rgba(243, 229, 222, 0.09)" stroke-dasharray="5 5" />
+        <!-- Zone 1 label clearly above Row A -->
+        <text x="400" y="191" text-anchor="middle" fill="#facc15" font-family="'Be Vietnam Pro', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8">KHU VVIP - SEN VÀNG (HÀNG A - D)</text>
+        <!-- Wide open corridor aisle between Row D and Row E -->
+        <rect x="132" y="360" width="536" height="36" rx="18" fill="rgba(2, 24, 16, 0.65)" stroke="rgba(46, 168, 122, 0.34)" stroke-dasharray="5 4" stroke-width="1" />
+        <text x="400" y="382" text-anchor="middle" fill="#4ade80" font-family="'Be Vietnam Pro', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8">KHU VIP - HẠC TRẮNG (HÀNG E - M)</text>
         <!-- Side box frames -->
-        <rect x="54" y="210" width="52" height="228" rx="14" fill="rgba(46, 168, 122, 0.08)" stroke="rgba(46, 168, 122, 0.35)" />
-        <text x="80" y="202" text-anchor="middle" fill="#9eb9ac" font-size="9" font-weight="600">LÔ TRÁI</text>
-        <rect x="694" y="210" width="52" height="228" rx="14" fill="rgba(46, 168, 122, 0.08)" stroke="rgba(46, 168, 122, 0.35)" />
-        <text x="720" y="202" text-anchor="middle" fill="#9eb9ac" font-size="9" font-weight="600">LÔ PHẢI</text>
+        <rect x="54" y="218" width="52" height="298" rx="14" fill="rgba(46, 168, 122, 0.08)" stroke="rgba(46, 168, 122, 0.35)" />
+        <text x="80" y="208" text-anchor="middle" fill="#9eb9ac" font-family="'Be Vietnam Pro', sans-serif" font-size="9" font-weight="600">LÔ TRÁI</text>
+        <rect x="694" y="218" width="52" height="298" rx="14" fill="rgba(46, 168, 122, 0.08)" stroke="rgba(46, 168, 122, 0.35)" />
+        <text x="720" y="208" text-anchor="middle" fill="#9eb9ac" font-family="'Be Vietnam Pro', sans-serif" font-size="9" font-weight="600">LÔ PHẢI</text>
       `;
     } else if (isF2) {
       archMarkup += `
         <!-- Royal Box Highlight Frame -->
         <rect x="235" y="236" width="330" height="66" rx="18" fill="rgba(212, 175, 55, 0.1)" stroke="rgba(212, 175, 55, 0.5)" />
-        <text x="400" y="228" text-anchor="middle" fill="#d4af37" font-size="10.5" font-weight="700" letter-spacing="1.8">
-          ★ LÔ HOÀNG GIA TRUNG TÂM · VVIP SEN VÀNG ★
+        <text x="400" y="224" text-anchor="middle" fill="#facc15" font-family="'Be Vietnam Pro', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8">
+          ★ LÔ HOÀNG GIA TRUNG TÂM · VVIP - SEN VÀNG ★
         </text>
-        <text x="400" y="395" text-anchor="middle" fill="#2ea87a" font-size="10.5" font-weight="700" letter-spacing="1.8">
-          BAN CÔNG HÌNH MÓNG NGỰA · VIP HẠC TRẮNG (B1 – B3)
+        <text x="400" y="378" text-anchor="middle" fill="#4ade80" font-family="'Be Vietnam Pro', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8">
+          BAN CÔNG HÌNH MÓNG NGỰA · VIP - HẠC TRẮNG (B1 - B3)
         </text>
       `;
     } else {
       archMarkup += `
-        <text x="400" y="330" text-anchor="middle" fill="#68a4c4" font-size="11" font-weight="700" letter-spacing="2">
-          KHÁN ĐÀI VÒM CỔ ĐIỂN · HẠNG TRĂNG THANH (U1 – U4)
+        <text x="400" y="330" text-anchor="middle" fill="#7dd3fc" font-family="'Be Vietnam Pro', sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">
+          KHÁN ĐÀI VÒM CỔ ĐIỂN · TIÊU CHUẨN - TRĂNG THANH (U1 - U4)
         </text>
-        <text x="400" y="352" text-anchor="middle" fill="#9eb9ac" font-size="10">
+        <text x="400" y="352" text-anchor="middle" fill="#9eb9ac" font-family="'Be Vietnam Pro', sans-serif" font-size="10.5">
           Góc nhìn toàn cảnh mái vòm &amp; cộng hưởng âm thanh thính phòng
         </text>
       `;
@@ -371,12 +374,18 @@
         isDimmed ? 'is-dimmed' : ''
       ].filter(Boolean).join(' ');
 
-      const labelText = isSelected ? '✓' : s.code.replace(/^[A-Z0-9]+-/, '');
+      const shortCode = s.code.replace(/^[A-Z0-9]+-/, '');
+      const rSlash = (s.r * 0.62).toFixed(1);
+      const slashMarkup = s.booked
+        ? `<line class="am-seat-slash" x1="${(s.x - rSlash).toFixed(1)}" y1="${(s.y + Number(rSlash)).toFixed(1)}" x2="${(s.x + Number(rSlash)).toFixed(1)}" y2="${(s.y - rSlash).toFixed(1)}" />`
+        : '';
+
       return `
         <g class="${cls}" data-seat-id="${s.id}" tabindex="${s.booked ? -1 : 0}" role="button"
            aria-label="Ghế ${s.code}, ${TIERS[s.tier].name}, ${s.booked ? 'Đã đặt' : formatVND(TIERS[s.tier].price)}">
           <circle class="am-seat-circle" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r}" />
-          <text class="am-seat-label" x="${s.x.toFixed(1)}" y="${s.y.toFixed(1)}">${labelText}</text>
+          ${slashMarkup}
+          ${s.booked ? '' : `<text class="am-seat-label" x="${s.x.toFixed(1)}" y="${s.y.toFixed(1)}">${shortCode}</text>`}
         </g>
       `;
     }).join('');
@@ -555,7 +564,9 @@
             <button type="button" class="am-floor-btn" data-floor="2">Tầng 2 · Ban Công &amp; Lô</button>
             <button type="button" class="am-floor-btn" data-floor="3">Tầng 3 · Khán Đài Vòm</button>
           </div>
-          <button type="button" class="am-close-btn" id="amCloseBtn" aria-label="Đóng sơ đồ">×</button>
+          <div class="am-header__right">
+            <button type="button" class="am-close-btn" id="amCloseBtn" aria-label="Đóng sơ đồ">×</button>
+          </div>
         </div>
 
         <div class="am-body">
@@ -563,9 +574,9 @@
             <div class="am-toolbar">
               <div class="am-filters">
                 <button type="button" class="am-filter-btn is-active" data-tier="all">Tất cả hạng vé</button>
-                <button type="button" class="am-filter-btn" data-tier="vvip"><span class="am-dot am-dot--vvip"></span>VVIP Sen Vàng</button>
-                <button type="button" class="am-filter-btn" data-tier="vip"><span class="am-dot am-dot--vip"></span>VIP Hạc Trắng</button>
-                <button type="button" class="am-filter-btn" data-tier="std"><span class="am-dot am-dot--std"></span>Trăng Thanh</button>
+                <button type="button" class="am-filter-btn" data-tier="vvip"><span class="am-dot am-dot--vvip"></span>VVIP - Sen Vàng</button>
+                <button type="button" class="am-filter-btn" data-tier="vip"><span class="am-dot am-dot--vip"></span>VIP - Hạc Trắng</button>
+                <button type="button" class="am-filter-btn" data-tier="std"><span class="am-dot am-dot--std"></span>Tiêu Chuẩn - Trăng Thanh</button>
               </div>
               <div class="am-legend">
                 <span class="am-legend__item"><span class="am-dot am-dot--selected"></span>Đang chọn</span>
@@ -575,7 +586,7 @@
 
             <div class="am-viewport" id="amViewport">
               <div class="am-canvas" id="amCanvas">
-                <svg class="am-svg" id="amSvg" viewBox="0 0 800 590" xmlns="http://www.w3.org/2000/svg"></svg>
+                <svg class="am-svg" id="amSvg" viewBox="0 0 800 650" xmlns="http://www.w3.org/2000/svg"></svg>
               </div>
               <div class="am-zoom-controls">
                 <button type="button" class="am-zoom-btn" id="amZoomIn" title="Phóng to">+</button>
@@ -603,31 +614,31 @@
                   <div class="am-tier-row__left">
                     <span class="am-dot am-dot--vvip"></span>
                     <div>
-                      <div class="am-tier-row__name">VVIP · Sen Vàng</div>
+                      <div class="am-tier-row__name">VVIP - Sen Vàng</div>
                       <div class="am-tier-row__sub">Hàng đầu T1 &amp; Lô Hoàng Gia T2</div>
                     </div>
                   </div>
-                  <span class="am-tier-row__price">2.800.000₫</span>
+                  <span class="am-tier-row__price">2.800.000đ</span>
                 </div>
                 <div class="am-tier-row" data-tier="vip">
                   <div class="am-tier-row__left">
                     <span class="am-dot am-dot--vip"></span>
                     <div>
-                      <div class="am-tier-row__name">VIP · Hạc Trắng</div>
-                      <div class="am-tier-row__sub">Khán phòng T1 &amp; Ban công T2</div>
+                      <div class="am-tier-row__name">VIP - Hạc Trắng</div>
+                      <div class="am-tier-row__sub">Khán phòng T1 (E - M) &amp; Ban công T2</div>
                     </div>
                   </div>
-                  <span class="am-tier-row__price">1.800.000₫</span>
+                  <span class="am-tier-row__price">1.800.000đ</span>
                 </div>
                 <div class="am-tier-row" data-tier="std">
                   <div class="am-tier-row__left">
                     <span class="am-dot am-dot--std"></span>
                     <div>
-                      <div class="am-tier-row__name">Tiêu Chuẩn · Trăng Thanh</div>
+                      <div class="am-tier-row__name">Tiêu Chuẩn - Trăng Thanh</div>
                       <div class="am-tier-row__sub">Khán đài vòm cổ điển Tầng 3</div>
                     </div>
                   </div>
-                  <span class="am-tier-row__price">950.000₫</span>
+                  <span class="am-tier-row__price">950.000đ</span>
                 </div>
               </div>
 
@@ -643,7 +654,7 @@
             <div class="am-sidebar__footer">
               <div class="am-total-row">
                 <span class="am-total-label">Tổng thanh toán dự kiến</span>
-                <span class="am-total-value" id="amTotalValue">0₫</span>
+                <span class="am-total-value" id="amTotalValue">0đ</span>
               </div>
               <button type="button" class="am-btn-gold" id="amConfirmBtn" disabled>
                 <span>Xác Nhận Ghế &amp; Đặt Vé</span>
@@ -832,13 +843,13 @@
         </p>
         <div class="am-inline-tiers">
           <button type="button" class="am-inline-tier-chip" data-open-tier="vvip">
-            <span class="am-dot am-dot--vvip"></span>VVIP Sen Vàng · 2.800.000₫
+            <span class="am-dot am-dot--vvip"></span>VVIP - Sen Vàng · 2.800.000đ
           </button>
           <button type="button" class="am-inline-tier-chip" data-open-tier="vip">
-            <span class="am-dot am-dot--vip"></span>VIP Hạc Trắng · 1.800.000₫
+            <span class="am-dot am-dot--vip"></span>VIP - Hạc Trắng · 1.800.000đ
           </button>
           <button type="button" class="am-inline-tier-chip" data-open-tier="std">
-            <span class="am-dot am-dot--std"></span>Trăng Thanh · 950.000₫
+            <span class="am-dot am-dot--std"></span>Tiêu Chuẩn - Trăng Thanh · 950.000đ
           </button>
         </div>
       </div>
