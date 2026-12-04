@@ -191,9 +191,15 @@ h1,
   padding-bottom: var(--gt-section-py) !important;
 }
 
-/* ---------- 3. Hero Section Contrast Overlay & Above-the-Fold CTA ---------- */
+/* ---------- 3. Hero Section — Architectural Opera House Editorial ---------- */
 .p-home-mv {
   position: relative;
+  background: #0d2118 url("/assets/nha-hat-lon.webp") center 40% / cover no-repeat !important;
+}
+
+.p-home-mv__webgl {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .p-home-mv::after {
@@ -204,9 +210,9 @@ h1,
   z-index: 1;
   background: linear-gradient(
     to top,
-    rgba(2, 24, 16, 0.9) 0%,
-    rgba(2, 24, 16, 0.48) 42%,
-    rgba(2, 24, 16, 0.18) 100%
+    #0d2118 0%,
+    rgba(13, 33, 24, 0.72) 50%,
+    rgba(13, 33, 24, 0.42) 100%
   );
 }
 
@@ -218,39 +224,62 @@ h1,
 .p-home-mv__contents {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
 }
 
 .p-home-mv__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  width: fit-content;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(2, 29, 19, 0.72);
-  border: 1px solid rgba(212, 175, 55, 0.42);
-  backdrop-filter: blur(8px);
-  color: var(--gt-gold-bright);
+  justify-content: center;
+  gap: 14px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #d4af37;
   font-family: var(--gt-font-sans);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
+.p-home-mv__eyebrow-line {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: rgba(200, 164, 93, 0.55);
+  flex-shrink: 0;
+}
+
+.p-home-mv__title {
+  font-family: var(--gt-font-serif) !important;
+  font-size: clamp(46px, 6.2vw, 76px) !important;
+  font-weight: 600 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.025em !important;
+  color: #f8f5ee !important;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.5);
+  margin: 0 !important;
+}
+
 .p-home-mv__text {
-  color: var(--gt-ivory) !important;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  color: rgba(248, 245, 238, 0.86) !important;
+  text-align: center !important;
+  max-width: 58ch !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  margin: 0 !important;
 }
 
 .p-home-mv__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 14px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .gt-cta-primary {
@@ -259,49 +288,51 @@ h1,
   justify-content: center;
   gap: 10px;
   padding: 14px 28px;
-  border-radius: 999px;
-  border: 1px solid var(--gt-gold-bright);
-  background: linear-gradient(135deg, #eab308 0%, #facc15 100%);
-  color: #06140e !important;
+  border-radius: 2px;
+  border: 1px solid #c8a45d;
+  background: #c8a45d;
+  color: #0d2118 !important;
   font-family: var(--gt-font-sans) !important;
-  font-size: 14px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.02em;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(234, 179, 8, 0.34);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  box-shadow: none;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 .gt-cta-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 34px rgba(250, 204, 21, 0.48);
-  filter: brightness(1.05);
+  background: #d8b670;
+  border-color: #d8b670;
+  transform: translateY(-1px);
 }
 
 .gt-cta-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 13px 24px;
-  border-radius: 999px;
-  border: 1px solid rgba(248, 246, 240, 0.38);
-  background: rgba(2, 29, 19, 0.55);
-  backdrop-filter: blur(8px);
-  color: var(--gt-ivory) !important;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 2px;
+  border: 1px solid rgba(200, 164, 93, 0.5);
+  background: transparent;
+  color: #f8f5ee !important;
   font-family: var(--gt-font-sans) !important;
-  font-size: 14px !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 }
 
 .gt-cta-secondary:hover {
-  border-color: var(--gt-gold-bright);
-  background: rgba(2, 29, 19, 0.82);
-  transform: translateY(-2px);
+  border-color: #c8a45d;
+  background: rgba(200, 164, 93, 0.1);
+  transform: translateY(-1px);
 }
 
 /* ---------- 4. Unified Card Polish, Equal Height Tickets & Header Scrim ---------- */

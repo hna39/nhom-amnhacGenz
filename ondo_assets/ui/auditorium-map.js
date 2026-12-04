@@ -843,13 +843,13 @@
         </p>
         <div class="am-inline-tiers">
           <button type="button" class="am-inline-tier-chip" data-open-tier="vvip">
-            <span class="am-dot am-dot--vvip"></span>VVIP - Sen Vàng · 2.800.000đ
+            <span class="am-dot am-dot--vvip"></span>VVIP Sen Vàng · <strong>2.800.000đ</strong>
           </button>
           <button type="button" class="am-inline-tier-chip" data-open-tier="vip">
-            <span class="am-dot am-dot--vip"></span>VIP - Hạc Trắng · 1.800.000đ
+            <span class="am-dot am-dot--vip"></span>VIP Hạc Trắng · <strong>1.800.000đ</strong>
           </button>
           <button type="button" class="am-inline-tier-chip" data-open-tier="std">
-            <span class="am-dot am-dot--std"></span>Tiêu Chuẩn - Trăng Thanh · 950.000đ
+            <span class="am-dot am-dot--std"></span>Tiêu Chuẩn Trăng Thanh · <strong>950.000đ</strong>
           </button>
         </div>
       </div>

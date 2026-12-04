@@ -27,26 +27,28 @@
   --am-font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* ---------- Inline Auditorium Launcher Card inside #contact ---------- */
+/* ---------- Inline Auditorium Invitation Card inside #contact ---------- */
 .am-inline-card {
   grid-column: 1 / -1;
-  margin: 0 0 32px 0;
-  padding: 24px 28px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #003c26 0%, #022417 100%);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: 0 18px 44px rgba(0, 35, 22, 0.18);
-  color: var(--am-cream);
+  margin: 0 0 36px 0;
+  padding: 32px 36px;
+  border-radius: 4px;
+  background: #faf6f0;
+  border: 1px solid rgba(27, 59, 43, 0.25);
+  outline: 1px solid rgba(200, 164, 93, 0.42);
+  outline-offset: -6px;
+  box-shadow: 0 14px 34px rgba(16, 40, 30, 0.06);
+  color: #143022;
   font-family: var(--am-font-sans);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
 }
 
 .am-inline-card__info {
-  flex: 1 1 320px;
+  flex: 1 1 360px;
   min-width: 0;
 }
 
@@ -56,66 +58,79 @@
   gap: 8px;
   font-family: var(--am-font-sans);
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--am-gold);
+  color: #9b7a38;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .am-inline-card__eyebrow::before {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--am-gold);
-  box-shadow: 0 0 10px var(--am-gold);
+  background: #c8a45d;
 }
 
 .am-inline-card__title {
   font-family: var(--am-font-serif);
-  font-size: 25px;
-  line-height: 1.25;
+  font-size: 30px;
+  line-height: 1.2;
   font-weight: 700;
-  color: var(--am-cream);
+  color: #143022;
   margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
 }
 
 .am-inline-card__desc {
   font-family: var(--am-font-sans);
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--am-muted);
-  margin: 0 0 14px 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(20, 48, 34, 0.76);
+  margin: 0 0 18px 0;
+  max-width: 60ch;
 }
 
 .am-inline-tiers {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  row-gap: 10px;
 }
 
 .am-inline-tier-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(243, 229, 222, 0.07);
-  border: 1px solid rgba(243, 229, 222, 0.16);
+  padding: 2px 22px 2px 0;
+  margin-right: 22px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(200, 164, 93, 0.4);
   font-family: var(--am-font-sans);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--am-cream);
+  color: #143022;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease;
+}
+
+.am-inline-tier-chip:last-child {
+  border-right: none;
+  padding-right: 0;
+  margin-right: 0;
 }
 
 .am-inline-tier-chip:hover {
-  background: rgba(212, 175, 55, 0.16);
-  border-color: var(--am-gold);
-  transform: translateY(-1px);
+  color: #9b7a38;
+}
+
+.am-inline-tier-chip strong {
+  font-weight: 700;
+  color: #143022;
 }
 
 .am-dot {
@@ -156,31 +171,32 @@
   flex-shrink: 0;
 }
 
-/* Primary CTA Button */
+/* Primary CTA Button — Architectural Bronze-Gold */
 .am-btn-gold {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   padding: 14px 26px;
-  border-radius: 999px;
-  border: 1px solid #facc15;
-  background: linear-gradient(135deg, #eab308 0%, #facc15 100%);
-  color: #06140e;
+  border-radius: 2px;
+  border: 1px solid #c8a45d;
+  background: #c8a45d;
+  color: #0d2118;
   font-family: var(--am-font-sans);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(234, 179, 8, 0.28);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease, background 0.22s ease, opacity 0.22s ease;
+  box-shadow: none;
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
   text-decoration: none;
 }
 
 .am-btn-gold:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(250, 204, 21, 0.45);
-  filter: brightness(1.05);
+  transform: translateY(-1px);
+  background: #d8b670;
+  border-color: #d8b670;
 }
 
 .am-btn-gold:active:not(:disabled) {
@@ -219,12 +235,12 @@
   border-color: var(--am-cream);
 }
 
-/* Selected seats banner inside #contact */
+/* Selected seats banner inside #contact (light cream card harmony) */
 .am-inline-selected {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 4px;
   padding-top: 16px;
-  border-top: 1px solid rgba(243, 229, 222, 0.14);
+  border-top: 1px solid rgba(27, 59, 43, 0.14);
   display: none;
   flex-wrap: wrap;
   align-items: center;
@@ -247,11 +263,11 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 10px 5px 12px;
-  border-radius: 999px;
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.5);
-  color: var(--am-cream);
+  padding: 5px 10px 5px 11px;
+  border-radius: 2px;
+  background: rgba(20, 48, 34, 0.07);
+  border: 1px solid rgba(200, 164, 93, 0.55);
+  color: #143022;
   font-family: var(--am-font-sans);
   font-size: 12px;
   font-weight: 600;
@@ -261,7 +277,7 @@
 .am-seat-pill button {
   background: none;
   border: none;
-  color: var(--am-gold-bright);
+  color: #9b7a38;
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
@@ -272,7 +288,7 @@
   font-family: var(--am-font-sans);
   font-size: 15px;
   font-weight: 700;
-  color: var(--am-gold-bright);
+  color: #143022;
   font-variant-numeric: tabular-nums;
 }
 
