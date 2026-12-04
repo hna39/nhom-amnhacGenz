@@ -667,6 +667,17 @@ h1,
   }
 }
 
+/* Contact head centered alignment harmony */
+.c-contact__head {
+  text-align: center;
+}
+
+.c-contact__sub-text {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
 /* Process section readability overlay */
 .p-home-process__head {
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
