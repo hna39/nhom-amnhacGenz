@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="vi">
 
 <head>
     <script>
@@ -23,6 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap">
+    <link rel="stylesheet" href="/ui/design-system.css">
     <link rel="stylesheet" href="/ui/auditorium-map.css">
     <link rel="preload" href="/ui/fonts/playfair-600-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/ui/fonts/playfair-600-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,20 +79,11 @@
         :root,
         html,
         body {
-            --font-ondo: "Playfair Display", Georgia, serif !important;
-            --font-shippori-mincho: "Playfair Display", Georgia, serif !important;
-            --font-poppins: "Playfair Display", Georgia, serif !important;
-            --font-gen-interface-jp: "Playfair Display", Georgia, serif !important;
-            font-family: "Playfair Display", Georgia, serif !important;
-        }
-        html body,
-        html body *,
-        .u-en,
-        .u-poppins,
-        .c-main-title,
-        .c-sub-title,
-        .c-ja-title {
-            font-family: "Playfair Display", Georgia, serif !important;
+            --font-ondo: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
+            --font-shippori-mincho: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
+            --font-poppins: "Be Vietnam Pro", system-ui, -apple-system, sans-serif !important;
+            --font-gen-interface-jp: "Be Vietnam Pro", system-ui, -apple-system, sans-serif !important;
+            font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif !important;
         }
     </style>
     <meta name="description"
@@ -2634,8 +2626,18 @@
                                         alt="Ondo Collective" loading="eager" fetchpriority="high" decoding="async"
                                         width="123" height="164"></div>
                                 <div class="p-home-mv__contents">
+                                    <span class="p-home-mv__eyebrow">Nhà Hát Lớn Hà Nội · 25/11/2026 | 20:00</span>
                                     <h1 class="p-home-mv__title u-en">Giao Thoa Âm Sắc</h1>
-                                    <p class="p-home-mv__text u-poppins">ĐÊM NHẠC DÂN GIAN TẠI NHÀ HÁT LỚN HÀ NỘI | TỐI NGÀY 25/11/2026 | 20:00.<br class="u-pc">Nơi thanh âm truyền thống nghìn năm hội ngộ cùng ngôn ngữ trình diễn đương đại. Số lượng vé có hạn — Chọn vị trí ghế trực tiếp bên dưới.</p>
+                                    <p class="p-home-mv__text u-poppins">Nơi thanh âm truyền thống nghìn năm hội ngộ cùng ngôn ngữ trình diễn đương đại. Số lượng vé có hạn — Chọn vị trí ghế trực tiếp trên sơ đồ khán phòng 3 tầng.</p>
+                                    <div class="p-home-mv__actions">
+                                        <a href="#auditorium-map" data-open-auditorium="all" class="gt-cta-primary" data-barba-prevent>
+                                            <span>Đặt Vé &amp; Chọn Ghế Ngay</span>
+                                            <span aria-hidden="true">→</span>
+                                        </a>
+                                        <a href="#philosophy" class="gt-cta-secondary" data-barba-prevent>
+                                            <span>Khám Phá Chương Trình</span>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </section>
@@ -3266,6 +3268,60 @@
                             class="c-text-roll"><span class="c-text-roll__text">Mục Lục</span><span
                                 class="c-text-roll__text" aria-hidden="true">Mục Lục</span></span></button>
                 </nav>
+                <section id="venue-faq" class="gt-venue-faq" data-header-color="white">
+                    <div class="gt-venue-faq__inner">
+                        <div class="gt-venue-faq__head">
+                            <span class="gt-venue-faq__eyebrow">Thông Tin Tham Dự &amp; Giải Đáp</span>
+                            <h2 class="gt-venue-faq__title">Địa Điểm, Thời Gian &amp; Câu Hỏi Thường Gặp</h2>
+                            <p class="gt-venue-faq__sub">Mọi thông tin cần thiết để bạn tận hưởng trọn vẹn đêm nhạc dân gian đương đại tại thánh đường nghệ thuật trăm năm.</p>
+                        </div>
+                        <div class="gt-venue-faq__grid">
+                            <div class="gt-info-card">
+                                <h3 class="gt-info-card__title">Thông Tin Sự Kiện</h3>
+                                <ul class="gt-info-list">
+                                    <li class="gt-info-item">
+                                        <div class="gt-info-item__label">Địa điểm tổ chức</div>
+                                        <div class="gt-info-item__value">Nhà Hát Lớn Hà Nội</div>
+                                        <div class="gt-info-item__note">Số 1 Tràng Tiền, Quận Hoàn Kiếm, Hà Nội</div>
+                                    </li>
+                                    <li class="gt-info-item">
+                                        <div class="gt-info-item__label">Thời gian biểu diễn</div>
+                                        <div class="gt-info-item__value">20:00 — 22:00 · Thứ Tư, 25/11/2026</div>
+                                        <div class="gt-info-item__note">Đón khách &amp; check-in sảnh gương từ 19:00</div>
+                                    </li>
+                                    <li class="gt-info-item">
+                                        <div class="gt-info-item__label">Hạng vé &amp; Mức giá</div>
+                                        <div class="gt-info-item__value">950.000đ · 1.800.000đ · 2.800.000đ</div>
+                                        <div class="gt-info-item__note">Chọn ghế trực tiếp trên sơ đồ khán phòng 3 tầng</div>
+                                    </li>
+                                    <li class="gt-info-item">
+                                        <div class="gt-info-item__label">Trang phục gợi ý</div>
+                                        <div class="gt-info-item__value">Lịch sự / Cổ phục Việt Nam cách tân</div>
+                                        <div class="gt-info-item__note">Khuyến khích tông xanh ngọc, kem ngà hoặc vàng đồng</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="gt-faq-list">
+                                <details class="gt-faq-item" open>
+                                    <summary>Làm thế nào để chọn vị trí ghế chính xác tại Nhà Hát Lớn?</summary>
+                                    <div class="gt-faq-item__body">Bạn bấm vào nút <strong>"Mở Sơ Đồ Khán Phòng"</strong> hoặc chọn trực tiếp bất kỳ hạng vé nào. Hệ thống sẽ hiển thị sơ đồ hình móng ngựa 3 tầng để bạn xem trước góc nhìn, chọn tối đa 6 ghế cùng lúc và tự động điền thông tin vào biểu mẫu đặt vé.</div>
+                                </details>
+                                <details class="gt-faq-item">
+                                    <summary>Vé điện tử và ấn phẩm nghệ thuật được nhận như thế nào?</summary>
+                                    <div class="gt-faq-item__body">Ngay sau khi hoàn tất đăng ký giữ vé, mã QR vé điện tử kèm số ghế chi tiết sẽ được gửi về email của bạn. Khán giả hạng <strong>VVIP - Sen Vàng</strong> sẽ nhận trực tiếp bộ ấn phẩm nghệ thuật phiên bản giới hạn tại quầy lễ tân Sảnh Gương.</div>
+                                </details>
+                                <details class="gt-faq-item">
+                                    <summary>Nên có mặt trước giờ diễn bao lâu và có quy định độ tuổi không?</summary>
+                                    <div class="gt-faq-item__body">Ban tổ chức mở cửa đón khách từ <strong>19:00</strong> để khán giả tham quan sảnh di sản và chụp ảnh check-in. Cửa khán phòng sẽ đóng lúc 19:55 để đảm bảo chất lượng âm thanh thính phòng. Chương trình phù hợp với khán giả từ 8 tuổi trở lên.</div>
+                                </details>
+                                <details class="gt-faq-item">
+                                    <summary>Có thể thay đổi ghế ngồi hoặc đặt vé theo đoàn không?</summary>
+                                    <div class="gt-faq-item__body">Bạn có thể tự do thêm/bỏ ghế trên sơ đồ trước khi gửi đơn. Với nhu cầu đặt vé đoàn trên 6 ghế hoặc xuất hóa đơn, vui lòng ghi rõ trong mục <strong>Ghi Chú Vị Trí Ngồi</strong> bên dưới để ban tổ chức hỗ trợ sắp xếp liền kề.</div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+                </section>
                 <section id="contact" class="c-contact">
                     <div class="c-contact__inner">
                         <div class="c-contact__head">
