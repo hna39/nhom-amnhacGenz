@@ -335,17 +335,162 @@ h1,
   color: var(--gt-muted-light) !important;
 }
 
-/* Artist cards & program cards subtle border harmony */
-.c-project-card {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(0, 60, 38, 0.14);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+/* ---------- 4b. Editorial 2-Column Program Cards (#projects) ---------- */
+.gt-program-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 28px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
-.c-project-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(0, 42, 26, 0.12);
+.gt-program-item {
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.gt-program-item::before,
+.gt-program-item::after,
+.gt-program-card::before,
+.gt-program-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+.gt-program-card {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  gap: 32px !important;
+  align-items: center !important;
+  padding: 32px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(27, 59, 43, 0.15) !important;
+  background: #faf8f5 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease !important;
+}
+
+.gt-program-card:hover {
+  border-color: rgba(27, 59, 43, 0.4) !important;
+  box-shadow: 0 20px 44px rgba(20, 48, 34, 0.12) !important;
+  transform: translateY(-2px) !important;
+}
+
+.gt-program-card__content {
+  grid-column: span 7 / span 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+}
+
+.gt-program-card__meta {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(27, 59, 43, 0.1);
+}
+
+.gt-program-card__chapter,
+.gt-program-card__time {
+  font-family: var(--gt-font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.14em !important;
+  color: rgba(27, 59, 43, 0.72) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.gt-program-card__time {
+  color: #143022 !important;
+  background: rgba(27, 59, 43, 0.07);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.gt-program-card__title {
+  font-family: var(--gt-font-serif) !important;
+  font-size: clamp(24px, 2.3vw, 32px) !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  color: #143022 !important;
+  margin: 14px 0 12px 0 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.gt-program-card__desc {
+  font-family: var(--gt-font-sans) !important;
+  font-size: clamp(14.5px, 1.05vw, 16px) !important;
+  line-height: 1.68 !important;
+  color: rgba(44, 62, 53, 0.85) !important;
+  max-width: 560px !important;
+  margin: 0 0 24px 0 !important;
+}
+
+.gt-program-card__tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.gt-program-card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px !important;
+  border-radius: 999px !important;
+  font-family: var(--gt-font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  background: rgba(27, 59, 43, 0.08) !important;
+  color: #143022 !important;
+  border: 1px solid rgba(27, 59, 43, 0.15) !important;
+}
+
+.gt-program-card__media {
+  grid-column: span 5 / span 5;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e9e4dc;
+}
+
+.gt-program-card__media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.gt-program-card:hover .gt-program-card__media img {
+  transform: scale(1.05) !important;
+}
+
+@media (max-width: 960px) {
+  .gt-program-card {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+    padding: 24px !important;
+  }
+  .gt-program-card__content,
+  .gt-program-card__media {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Process section readability overlay */
