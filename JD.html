@@ -20,6 +20,7 @@
     </script><!-- End Google Tag Manager -->
     <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
     <title>Đêm Nhạc Dân Gian: Giao Thoa Âm Sắc — Nhà Hát Lớn Hà Nội | 25/11/2026</title>
+    <link rel="stylesheet" href="/ui/auditorium-map.css">
     <link rel="preload" href="/ui/fonts/playfair-600-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/ui/fonts/playfair-600-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>
@@ -3199,7 +3200,15 @@
                                             </div>
                                         </a></li>
                                 </ul>
-                                <div class="p-home-document__contents-link"><a href="#contact"
+                                <div class="p-home-document__contents-link" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:center;"><a href="#auditorium-map"
+                                        data-open-auditorium="all" class="c-primary-button u-en" data-color="white"><span class="c-text-roll"><span
+                                                class="c-text-roll__text">Xem Sơ Đồ Khán Phòng</span><span class="c-text-roll__text" aria-hidden="true">Xem Sơ Đồ Khán Phòng</span></span><svg width="22" height="9"
+                                            viewBox="0 0 22 9" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                            aria-hidden="true">
+                                            <path
+                                                d="M16.056 8.64C15.896 8.64 15.816 8.584 15.816 8.472C15.816 8.456 15.816 8.44 15.816 8.424C15.816 8.408 15.824 8.392 15.84 8.376C16.032 7.88 16.256 7.424 16.512 7.008C16.768 6.576 17.032 6.184 17.304 5.832C17.592 5.48 17.872 5.16 18.144 4.872H0.312C0.184 4.872 0.096 4.832 0.048 4.752C0.016 4.672 0 4.6 0 4.536C0 4.408 0.0319999 4.288 0.096 4.176C0.16 4.048 0.248 3.952 0.36 3.888C0.488 3.808 0.616 3.768 0.744 3.768H18.144C17.888 3.496 17.624 3.192 17.352 2.856C17.08 2.504 16.824 2.136 16.584 1.752C16.344 1.352 16.144 0.952 15.984 0.552C15.888 0.328 15.856 0.184 15.888 0.120001C15.92 0.0400004 15.984 0 16.08 0C16.192 0 16.312 0.0240002 16.44 0.0720005C16.568 0.12 16.664 0.184 16.728 0.264C17.064 0.616 17.408 0.968001 17.76 1.32C18.112 1.656 18.472 1.984 18.84 2.304C19.208 2.624 19.592 2.928 19.992 3.216C20.408 3.504 20.848 3.768 21.312 4.008C21.504 4.12 21.6 4.224 21.6 4.32C21.6 4.384 21.584 4.432 21.552 4.464C21.536 4.496 21.448 4.552 21.288 4.632C20.824 4.872 20.384 5.136 19.968 5.424C19.568 5.712 19.184 6.016 18.816 6.336C18.448 6.656 18.088 6.992 17.736 7.344C17.384 7.68 17.04 8.024 16.704 8.376C16.64 8.44 16.544 8.504 16.416 8.568C16.288 8.616 16.168 8.64 16.056 8.64Z"
+                                                fill="#003C26"></path>
+                                        </svg></a><a href="#contact"
                                         class="c-primary-button u-en" data-color="white"><span class="c-text-roll"><span
                                                 class="c-text-roll__text">Đặt Vé Trực Tuyến</span><span class="c-text-roll__text" aria-hidden="true">Đặt Vé Trực Tuyến</span></span><svg width="22" height="9"
                                             viewBox="0 0 22 9" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -3272,10 +3281,10 @@
                             <div class="c-contact__form-item"><label class="label u-poppins"
                                     for="contact-company">Hạng Vé &amp; Số Lượng <span aria-hidden="true">*</span></label><input
                                     id="contact-company" class="input" type="text" name="company"
-                                    placeholder="Hạng VVIP Liên Hoa — 02 vé" autocomplete="off"
+                                    placeholder="VVIP Sen Vàng (2 vé) — Tổng: 5.600.000₫" autocomplete="off"
                                     aria-describedby="contact-company-note contact-company-error"
                                     data-error-required="Vui lòng chọn hạng vé và số lượng." required>
-                                <p id="contact-company-note" class="note">Các hạng vé: VVIP Liên Hoa (Sảnh Gương) · VIP Bạch Hạc (Khán Phòng) · Hạng Giao Thoa (Ban Công).</p>
+                                <p id="contact-company-note" class="note">Các hạng vé: VVIP Sen Vàng (2.800.000₫) · VIP Hạc Trắng (1.800.000₫) · Tiêu Chuẩn Trăng Thanh (950.000₫). Tự động điền khi chọn ghế trên sơ đồ.</p>
                                 <p id="contact-company-error" class="error"></p>
                             </div>
                             <div class="c-contact__form-item"><label class="label u-poppins" for="contact-email">Email / Số Điện Thoại
@@ -3316,9 +3325,9 @@
                             <p class="c-contact__status" role="status" aria-live="polite"></p>
                         </form>
                         <div class="c-contact__guide">
-                            <p class="c-contact__guide-text">Tải cẩm nang chương trình &amp; sơ đồ ghế ngồi Nhà Hát Lớn Hà Nội</p><a
-                                href="/pdf/SERVICE_GUIDE_2026.pdf" class="c-contact__guide-link u-poppins"
-                                target="_blank" rel="noopener"><span class="c-text-roll"><span
+                            <p class="c-contact__guide-text">Xem sơ đồ khán phòng tương tác 3 tầng &amp; chọn ghế trực tiếp tại Nhà Hát Lớn Hà Nội</p><a
+                                href="#auditorium-map" data-open-auditorium="all" class="c-contact__guide-link u-poppins"
+                                data-barba-prevent><span class="c-text-roll"><span
                                         class="c-text-roll__text">Sơ Đồ Khán Phòng</span><span class="c-text-roll__text"
                                         aria-hidden="true">Sơ Đồ Khán Phòng</span></span><svg width="22" height="9"
                                     viewBox="0 0 22 9" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -3485,6 +3494,7 @@
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', run) : run();
 })();
 </script>
+<script src="/ui/auditorium-map.js" defer></script>
 </body>
 
 </html>
