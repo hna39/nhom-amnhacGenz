@@ -191,36 +191,7 @@ h1,
   padding-bottom: var(--gt-section-py) !important;
 }
 
-/* ---------- 3. Hero Section — Architectural Opera House Editorial ---------- */
-.p-home-mv {
-  position: relative;
-  background: #0d2118 url("/assets/nha-hat-lon.webp") center 40% / cover no-repeat !important;
-}
-
-.p-home-mv__webgl {
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-.p-home-mv::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: linear-gradient(
-    to top,
-    #0d2118 0%,
-    rgba(13, 33, 24, 0.72) 50%,
-    rgba(13, 33, 24, 0.42) 100%
-  );
-}
-
-.p-home-mv__inner {
-  position: relative;
-  z-index: 2;
-}
-
+/* ---------- 3. Hero Section — Preserve Original Flying-Flag Video & Layout ---------- */
 .p-home-mv__contents {
   display: flex;
   flex-direction: column;
