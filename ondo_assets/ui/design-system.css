@@ -191,9 +191,23 @@ h1,
   padding-bottom: var(--gt-section-py) !important;
 }
 
-/* ---------- 3. Hero Section — Strict Z-Index (Video at -1, All Content Above) ---------- */
+/* ---------- 3. Hero & Lotus Video Area — Single Uniform Veil Across All Sections ---------- */
 .p-home-webgl {
   z-index: -1 !important;
+}
+
+/* Single continuous, even dark-emerald veil over the sticky lotus video (zero seams between Hero & Philosophy) */
+.p-home-webgl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(6, 20, 14, 0.46) 0%,
+    rgba(6, 20, 14, 0.68) 100%
+  );
 }
 
 .p-home-philosophy,
@@ -224,19 +238,10 @@ h1,
   mask-image: radial-gradient(ellipse 46% 42% at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.16) 58%, #000 100%);
 }
 
-/* Layer 2 (z-index: 10): Full-screen dark emerald overlay strictly BELOW text, fading cleanly at bottom */
+/* Remove separate #mv-only veil so brightness stays 100% uniform while scrolling */
 .p-home-mv::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 85% 75% at 50% 48%,
-    rgba(8, 22, 16, 0.56) 0%,
-    rgba(8, 22, 16, 0.42) 62%,
-    rgba(8, 22, 16, 0) 100%
-  );
+  display: none !important;
+  content: none !important;
 }
 
 /* Layer 3 (z-index: 20): Instant 100% visibility at scroll=0 + diagonal blur-fade on scroll */
