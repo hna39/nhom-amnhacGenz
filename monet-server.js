@@ -49,19 +49,20 @@ const ONDO_BRIDGE_SCRIPT = `
     bottom: 24px;
     z-index: 99999;
     padding: 10px 16px;
-    border-radius: 999px;
-    background: rgba(0, 60, 38, 0.88);
-    color: #f3e5de;
-    font: 500 12px/1 "Poppins-eff274c5f1fc31cf", sans-serif;
-    letter-spacing: 0.06em;
-    border: 1px solid rgba(243, 229, 222, 0.25);
+    border-radius: 2px;
+    background: rgba(13, 33, 24, 0.8);
+    color: #f8f5ee;
+    font: 500 11.5px/1 "Be Vietnam Pro", system-ui, sans-serif;
+    letter-spacing: 0.1em;
+    border: 1px solid rgba(200, 164, 93, 0.42);
     cursor: pointer;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    transition: opacity 0.35s ease, transform 0.35s ease, background 0.25s ease;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: opacity 0.35s ease, transform 0.35s ease, background 0.25s ease, border-color 0.25s ease;
   }
   .monet-back-pill:hover {
-    background: rgba(0, 60, 38, 1);
+    background: rgba(13, 33, 24, 0.96);
+    border-color: #c8a45d;
     transform: translateY(-2px);
   }
   .monet-back-pill.is-hidden {
