@@ -3541,6 +3541,33 @@
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', run) : run();
 })();
 </script>
+<script>
+(function () {
+  var ticking = false;
+  function updateHeroFade() {
+    ticking = false;
+    var el = document.querySelector('.p-home-mv__contents');
+    if (!el) return;
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    var vh = window.innerHeight || 800;
+    var p = Math.max(0, Math.min(1, y / (vh * 0.62)));
+    el.style.setProperty('--mv-fade', p.toFixed(4));
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateHeroFade);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateHeroFade);
+  } else {
+    updateHeroFade();
+  }
+})();
+</script>
 <script src="/ui/auditorium-map.js" defer></script>
 </body>
 
