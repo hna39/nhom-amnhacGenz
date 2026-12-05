@@ -191,23 +191,14 @@ h1,
   padding-bottom: var(--gt-section-py) !important;
 }
 
-/* ---------- 3. Hero & Lotus Video Area — Single Uniform Veil Across All Sections ---------- */
+/* ---------- 3. Hero & Lotus Video Area — Preserve Pure #webgl Shader Colors (#F3E5DE at #process) ---------- */
 .p-home-webgl {
   z-index: -1 !important;
 }
 
-/* Single continuous, even dark-emerald veil over the sticky lotus video (zero seams between Hero & Philosophy) */
 .p-home-webgl::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(
-    circle at 50% 48%,
-    rgba(6, 20, 14, 0.46) 0%,
-    rgba(6, 20, 14, 0.68) 100%
-  );
+  display: none !important;
+  content: none !important;
 }
 
 .p-home-philosophy,
@@ -215,6 +206,11 @@ h1,
 .p-home-process {
   position: relative !important;
   z-index: 5 !important;
+}
+
+.p-home-philosophy__contents,
+.p-home-philosophy__title-en {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
 }
 
 .p-home-mv {
