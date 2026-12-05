@@ -570,8 +570,9 @@ h1,
 
 .gt-spotlight-card__meta {
   color: #9b7a38 !important;
-  font-size: 11.5px !important;
-  letter-spacing: 0.16em !important;
+  font-size: 11px !important;
+  letter-spacing: 0.11em !important;
+  white-space: nowrap;
   margin: 0 0 10px 0 !important;
 }
 
