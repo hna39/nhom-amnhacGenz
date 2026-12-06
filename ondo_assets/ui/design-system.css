@@ -1381,3 +1381,43 @@ h1,
     padding: 0 16px 16px 16px;
   }
 }
+
+/* ---------- 7. Footer Cinematic Hanoi Opera House Night (Slow Ken Burns) ---------- */
+.l-footer__video-inner {
+  overflow: hidden !important;
+  position: relative;
+}
+
+.l-footer__video-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(4, 24, 16, 0.32) 0%, transparent 45%, rgba(4, 24, 16, 0.18) 100%);
+}
+
+.l-footer__video-inner .gt-footer-kenburns {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 45% !important;
+  display: block !important;
+  transform-origin: center center;
+  animation: gtFooterKenBurns 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes gtFooterKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.2%, -1%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l-footer__video-inner .gt-footer-kenburns {
+    animation: none;
+  }
+}
