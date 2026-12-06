@@ -6770,7 +6770,7 @@
             display: block !important;
             overflow: hidden !important;
             padding: 0 !important;
-            background: #06160f !important;
+            background: #081610 !important;
             z-index: 9999 !important;
             clip-path: circle(0% at 50% 54%) !important;
             -webkit-clip-path: circle(0% at 50% 54%) !important;
@@ -6839,11 +6839,34 @@
                 return document.getElementById('ondoFrame');
             }
 
+            function ensureOndoLoaded() {
+                const frame = getOndoFrame();
+                if (!frame) return null;
+                if (!frame.getAttribute('src') && frame.dataset.src) {
+                    frame.src = frame.dataset.src;
+                }
+                return frame;
+            }
+
+            // Lazy-load iframe trang chính sau khi người dùng bấm "Vào" để không tranh băng thông lúc khởi động 3D
+            const walkObs = new MutationObserver(() => {
+                if (document.body.classList.contains('mui-walking')) {
+                    walkObs.disconnect();
+                    const warm = () => ensureOndoLoaded();
+                    if ('requestIdleCallback' in window) {
+                        requestIdleCallback(warm, { timeout: 2200 });
+                    } else {
+                        setTimeout(warm, 1200);
+                    }
+                }
+            });
+            walkObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
             const obs = new MutationObserver(() => {
                 const isEnd = document.body.dataset.end === '1';
                 if (isEnd !== wasEnd) {
                     wasEnd = isEnd;
-                    const frame = getOndoFrame();
+                    const frame = isEnd ? ensureOndoLoaded() : getOndoFrame();
                     if (isEnd && frame && frame.contentWindow) {
                         frame.contentWindow.postMessage({ type: 'ONDO_ENTER' }, '*');
                         try { frame.contentWindow.focus(); } catch (e) {}
