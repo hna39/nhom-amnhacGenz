@@ -836,11 +836,8 @@
     card.className = 'am-inline-card';
     card.innerHTML = `
       <div class="am-inline-card__info">
-        <div class="am-inline-card__eyebrow">Chọn Ghế Trực Tiếp · Nhà Hát Lớn Hà Nội</div>
-        <h4 class="am-inline-card__title">Sơ Đồ Khán Phòng 3 Tầng Tương Tác</h4>
-        <p class="am-inline-card__desc">
-          Xem góc nhìn từng khu vực, chọn vị trí ghế yêu thích trên sơ đồ hình móng ngựa 3 tầng và tự động điền vào biểu mẫu đặt vé.
-        </p>
+        <div class="am-inline-card__eyebrow">NHÀ HÁT LỚN HÀ NỘI</div>
+        <h4 class="am-inline-card__title">SƠ ĐỒ KHÁN PHÒNG</h4>
         <div class="am-inline-tiers">
           <button type="button" class="am-inline-tier-chip" data-open-tier="vvip">
             <span class="am-dot am-dot--vvip"></span>VVIP Sen Vàng · <strong>2.800.000đ</strong>
