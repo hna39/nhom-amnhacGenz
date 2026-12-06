@@ -22,7 +22,7 @@
     <title>Đêm Nhạc Dân Gian: Giao Thoa Âm Sắc — Nhà Hát Lớn Hà Nội | 25/11/2026</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap">
     <link rel="stylesheet" href="/ui/design-system.css">
     <link rel="stylesheet" href="/ui/auditorium-map.css">
     <link rel="preload" href="/ui/fonts/playfair-600-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
@@ -3554,6 +3554,43 @@
 })();
 </script>
 <script src="/ui/auditorium-map.js" defer></script>
+<script>
+(function () {
+    function bindArtistDropCards() {
+        var cards = document.querySelectorAll(".p-home-collective__contents-block .member");
+        if (!cards.length) return;
+        cards.forEach(function (card) {
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("role", "button");
+            card.setAttribute("aria-pressed", "false");
+            function triggerDrop() {
+                var wasDropped = card.classList.contains("is-dropped");
+                cards.forEach(function (c) {
+                    c.classList.remove("is-dropped", "is-drop-anim");
+                    c.setAttribute("aria-pressed", "false");
+                });
+                if (!wasDropped) {
+                    card.classList.add("is-dropped", "is-drop-anim");
+                    card.setAttribute("aria-pressed", "true");
+                    setTimeout(function () { card.classList.remove("is-drop-anim"); }, 480);
+                }
+            }
+            card.addEventListener("click", triggerDrop);
+            card.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    triggerDrop();
+                }
+            });
+        });
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindArtistDropCards);
+    } else {
+        bindArtistDropCards();
+    }
+})();
+</script>
 </body>
 
 </html>
