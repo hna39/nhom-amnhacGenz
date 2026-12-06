@@ -6939,20 +6939,23 @@
         opacity: 0 !important;
         pointer-events: none !important;
     }
-    /* Làm nổi bật dòng chữ cuối trang cho dễ đọc trên nền bậc thềm */
+    /* Làm nổi bật dòng chữ cuối trang cho dễ đọc trên nền bậc thềm (ghi đè opacity: .3 cũ) */
+    html body:not(.mui-walking) .mui-pre.mui-show-ui .mui-legal {
+        opacity: 1 !important;
+    }
     html body .mui-pre .mui-legal {
-        color: #fffdf6 !important;
-        font-size: clamp(11px, 0.95vw, 13.5px) !important;
+        color: #ffffff !important;
+        font-size: clamp(11.5px, 0.95vw, 13.5px) !important;
         font-weight: 600 !important;
-        letter-spacing: 0.18em !important;
-        padding: 8px 22px !important;
+        letter-spacing: 0.16em !important;
+        padding: 9px 24px !important;
         border-radius: 999px !important;
-        background: rgba(8, 22, 16, 0.74) !important;
-        border: 1px solid rgba(212, 175, 55, 0.48) !important;
-        -webkit-backdrop-filter: blur(8px) !important;
-        backdrop-filter: blur(8px) !important;
-        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7) !important;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+        background: rgba(8, 22, 16, 0.86) !important;
+        border: 1px solid rgba(212, 175, 55, 0.65) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        backdrop-filter: blur(10px) !important;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42) !important;
     }
 
     html body .mui .mui-go { width: 72px !important; height: 72px !important; }
