@@ -1452,3 +1452,22 @@ h1,
     justify-self: stretch !important;
   }
 }
+
+/* ---------- 9. Prevent Vietnamese Descender Clipping (g, y, p, q, ạ) in .c-text-roll ---------- */
+.c-contact__submit .c-text-roll,
+.c-primary-button .c-text-roll {
+  --text-roll-clip-margin: 0.28em;
+  line-height: 1.35 !important;
+  clip-path: inset(-0.28em 0 -0.28em 0) !important;
+  padding-bottom: 0.08em !important;
+}
+
+.c-contact__submit .c-text-roll__text,
+.c-primary-button .c-text-roll__text {
+  line-height: 1.35 !important;
+}
+
+.c-contact__submit .c-contact__submit-text {
+  line-height: 1.35 !important;
+  overflow: visible !important;
+}
