@@ -6971,6 +6971,33 @@
     html body .mui-logo b { white-space: nowrap !important; }
     html body .mui-logo img { filter: drop-shadow(0 2px 10px rgb(0 0 0 / .45)); }
     html body .mui-nav .mui-logo { pointer-events: none !important; cursor: default !important; transform: none !important; transition: none !important; }
+
+    /* Hẹn gặp tại Nhà Hát Lớn: thu gọn & hạ xuống nền nước tối dưới cùng, không đè lên poster */
+    html body .mui-lilytext {
+        bottom: clamp(16px, 3.2vh, 34px) !important;
+        width: max-content !important;
+        max-width: min(540px, 90vw) !important;
+        padding: 14px 28px !important;
+        gap: 6px !important;
+        border-radius: 6px !important;
+        background: rgba(8, 22, 16, 0.76) !important;
+        border: 1px solid rgba(200, 164, 93, 0.42) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        backdrop-filter: blur(10px) !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+    }
+    html body .mui-lilytext h2 {
+        font-size: clamp(20px, 2vw, 28px) !important;
+        line-height: 1.2 !important;
+        font-weight: 500 !important;
+        color: #f8f5ec !important;
+        letter-spacing: 0.02em !important;
+    }
+    html body .mui-lilytext p:not(.mui-k) {
+        font-size: clamp(12.5px, 1vw, 14px) !important;
+        line-height: 1.45 !important;
+        color: rgba(239, 230, 213, 0.88) !important;
+    }
 </style>
 </body>
 

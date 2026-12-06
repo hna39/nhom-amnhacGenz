@@ -89,9 +89,8 @@
     </div>
 
     <section class="mui-lilytext" aria-live="polite">
-      <p class="mui-k">Đêm Nhạc Dân Gian \xB7 25/11/2026 | 20:00</p>
-      <h2>Hẹn gặp bạn tại Nhà Hát Lớn Hà Nội.</h2>
-      <p>Tinh hoa dân gian hội ngộ hơi thở đương đại — cuộn tiếp để chọn ghế &amp; giữ vé cho đêm diễn duy nhất.</p>
+      <h2>Hẹn gặp tại Nhà Hát Lớn</h2>
+      <p>Cuộn tiếp để khám phá chương trình &amp; chọn ghế.</p>
     </section>
     <section class="mui-end" id="muiEnd" aria-label="Ondo Collective">
       <iframe id="ondoFrame" data-src="/ondo-embed.html" loading="lazy" title="Giao Thoa Âm Sắc" style="width:100%;height:100%;border:0;display:block;background:#081610" allow="autoplay"></iframe>
