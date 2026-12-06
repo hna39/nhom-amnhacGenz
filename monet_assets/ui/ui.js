@@ -88,10 +88,7 @@
       <span class="mui-cur__dot"></span><span class="mui-cur__lbl" id="muiCurLbl">Giữ</span>
     </div>
 
-    <section class="mui-lilytext" aria-live="polite">
-      <h2>Hẹn gặp tại Nhà Hát Lớn</h2>
-      <p>Cuộn tiếp để khám phá chương trình &amp; chọn ghế.</p>
-    </section>
+    <section class="mui-lilytext" hidden aria-hidden="true"></section>
     <section class="mui-end" id="muiEnd" aria-label="Ondo Collective">
       <iframe id="ondoFrame" data-src="/ondo-embed.html" loading="lazy" title="Giao Thoa Âm Sắc" style="width:100%;height:100%;border:0;display:block;background:#081610" allow="autoplay"></iframe>
     </section>
