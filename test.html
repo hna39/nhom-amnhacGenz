@@ -6885,10 +6885,52 @@
     html body .mui-pre .mui-sky { display: none !important; }
     html body:not(.mui-walking) .mui-shade { display: none !important; }
 
-    html body .mui-pre .mui-gtitle { transform: translateX(-50%) !important; }
-    html body .mui-pre .mui-lock .mui-lock__n { font-size: clamp(40px, 5.2vw, 96px) !important; line-height: 1 !important; }
-    html body .mui-pre .mui-lock .mui-lock__s { font-size: clamp(18px, 1.9vw, 36px) !important; }
-    html body .mui-pre .mui-lock { text-shadow: 0 2px 18px rgb(0 0 0 / .55) !important; }
+    html body .mui-pre .mui-garden .mui-gtitle {
+        top: clamp(72px, 11.5vh, 130px) !important;
+        transform: translateX(-50%) !important;
+    }
+    @media (max-width: 760px) {
+        html body .mui-pre .mui-garden .mui-gtitle {
+            top: clamp(68px, 12vh, 110px) !important;
+        }
+    }
+    html body .mui-pre .mui-lock .mui-lock__n {
+        font-size: clamp(32px, 4.3vw, 72px) !important;
+        line-height: 1.05 !important;
+        letter-spacing: 0.04em !important;
+        color: #fffdf8 !important;
+    }
+    html body .mui-pre .mui-lock {
+        text-shadow: 0 3px 22px rgb(0 0 0 / .58), 0 1px 4px rgb(0 0 0 / .45) !important;
+    }
+    /* Chỉ giữ dòng GIAO THOA ÂM SẮC — ẩn Nhà Hát Lớn Hà Nội và nút Âm thanh */
+    html body .mui-pre .mui-lock .mui-lock__k,
+    html body .mui-pre .mui-lock .mui-lock__s,
+    html body .mui-pre .mui-gsub,
+    html body .mui .mui-enter .mui-silent,
+    html body .mui .mui-enter .mui-snd,
+    html body .mui-gslot .mui-enter .mui-silent,
+    html body .mui-gslot .mui-enter .mui-snd {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+    /* Làm nổi bật dòng chữ cuối trang cho dễ đọc trên nền bậc thềm */
+    html body .mui-pre .mui-legal {
+        color: #fffdf6 !important;
+        font-size: clamp(11px, 0.95vw, 13.5px) !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.18em !important;
+        padding: 8px 22px !important;
+        border-radius: 999px !important;
+        background: rgba(8, 22, 16, 0.74) !important;
+        border: 1px solid rgba(212, 175, 55, 0.48) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        backdrop-filter: blur(8px) !important;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7) !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+    }
 
     html body .mui .mui-go { width: 72px !important; height: 72px !important; }
     html body .mui .mui-go .mui-go__t { font-size: 19px !important; }
